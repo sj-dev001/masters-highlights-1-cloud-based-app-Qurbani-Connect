@@ -10,7 +10,7 @@ export type DeliveryStatus = "pending" | "picked_up" | "in_transit" | "delivered
 
 export type PaymentStatus = "pending" | "completed" | "failed" | "refunded";
 
-export type PaymentMethod = "stripe" | "mpesa";
+export type PaymentMethod = "paystack";
 
 export interface ClerkMetadata {
   role: Role;
