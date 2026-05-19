@@ -12,7 +12,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 - **Buyer Dashboard** — Track orders, wishlist, reviews, and purchases
 - **Admin Dashboard** — Platform analytics, user and listing management
 - **Transport Module** — Delivery tracking with status updates
-- **Shopping Cart & Checkout** — Secure checkout with Stripe/M-Pesa
+- **Shopping Cart & Checkout** — Secure checkout with Paystack
 - **Messaging System** — Direct buyer-seller communication
 - **Responsive Design** — Mobile-first UI with dark/light mode
 - **SEO Optimized** — Dynamic metadata, Open Graph, sitemap, robots.txt
@@ -27,7 +27,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 | Auth | Clerk |
 | Database | MongoDB Atlas + Mongoose |
 | File Uploads | UploadThing |
-| Payments | Stripe + M-Pesa |
+| Payments | Paystack |
 | State Management | Zustand |
 | Validation | Zod + React Hook Form |
 | Animations | Framer Motion |
@@ -43,7 +43,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 - MongoDB Atlas account
 - Clerk account
 - UploadThing account
-- Stripe account (optional)
+- Paystack account (optional)
 
 ### Installation
 
@@ -67,7 +67,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
    - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from Clerk dashboard
    - `MONGODB_URI` from MongoDB Atlas
    - `UPLOADTHING_SECRET` and `UPLOADTHING_APP_ID` from UploadThing
-   - `STRIPE_SECRET_KEY` from Stripe (optional)
+    - `PAYSTACK_SECRET_KEY` from Paystack
 
 4. **Run development server**
    ```bash
@@ -178,7 +178,7 @@ graph TB
     ServerActions --> MongoDB
     Next --> Clerk[Clerk Auth]
     Next --> UT[UploadThing]
-    Next --> Stripe[Stripe/M-Pesa]
+    Next --> Paystack[Paystack]
 ```
 
 ## Database Schema

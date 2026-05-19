@@ -32,7 +32,7 @@ Qurbani Connect provides a unified digital platform connecting four user roles: 
 | Authentication | Clerk | Pre-built auth flows, role management, session handling |
 | Database | MongoDB Atlas + Mongoose ODM | Schema-flexible, scalable, developer-friendly |
 | File Storage | UploadThing | Simplified file uploads with built-in security |
-| Payments | Stripe + M-Pesa | Dual payment support (cards + mobile money) |
+| Payments | Paystack | Single payment gateway supporting cards, bank transfer, USSD, mobile money |
 | State Management | Zustand | Lightweight, minimal boilerplate, persist middleware |
 | Animation | Framer Motion | Declarative animations, gesture support |
 | Testing | Vitest + React Testing Library | Fast, modern test runner compatible with Vite |
@@ -69,8 +69,7 @@ graph TB
         Clerk[Clerk Auth]
         MongoDB[(MongoDB Atlas)]
         UT[UploadThing]
-        Stripe[Stripe Payments]
-        MPESA[M-Pesa API]
+        Paystack[Paystack API]
     end
     
     Client --> CDN
@@ -82,7 +81,7 @@ graph TB
     API --> Clerk
     Pages --> Clerk
     Middleware --> Clerk
-    API --> Stripe
+    API --> Paystack
     API --> MPESA
     Pages --> UT
 ```
@@ -392,9 +391,7 @@ CLERK_SECRET_KEY                    # Clerk server key
 MONGODB_URI                         # MongoDB Atlas connection string
 UPLOADTHING_SECRET                  # File upload server secret
 UPLOADTHING_APP_ID                  # UploadThing app identifier
-STRIPE_SECRET_KEY                   # Stripe payment processing
-MPESA_CONSUMER_KEY                  # M-Pesa API key
-MPESA_CONSUMER_SECRET               # M-Pesa API secret
+PAYSTACK_SECRET_KEY                  # Paystack payment processing
 ```
 
 ---
