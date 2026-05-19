@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/store/cart-store";
@@ -16,7 +15,7 @@ export default function CheckoutPage() {
   const router = useRouter();
   const { items, totalPrice, clearCart } = useCartStore();
   const [submitting, setSubmitting] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<"stripe" | "mpesa">("stripe");
+  const [email, setEmail] = useState("");
 
   if (items.length === 0) {
     router.push("/cart");
@@ -29,6 +28,7 @@ export default function CheckoutPage() {
 
     try {
       const formData = new FormData(e.target as HTMLFormElement);
+
       const orderData = {
         items: items.map((i) => ({
           animalId: i.animalId,
@@ -38,7 +38,8 @@ export default function CheckoutPage() {
         })),
         totalAmount: totalPrice(),
         shippingAddress: formData.get("shippingAddress"),
-        paymentMethod,
+        paymentMethod: "paystack",
+        email,
         phone: formData.get("phone"),
       };
 
@@ -50,11 +51,30 @@ export default function CheckoutPage() {
 
       if (!res.ok) throw new Error("Order failed");
 
-      clearCart();
-      toast.success("Order placed successfully!");
-      router.push("/orders");
+      const order = await res.json();
+
+      const paystackRes = await fetch("/api/v1/payments/paystack", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount: totalPrice(),
+          email,
+          orderId: order._id,
+        }),
+      });
+
+      if (!paystackRes.ok) throw new Error("Payment initialization failed");
+
+      const paystackData = await paystackRes.json();
+
+      if (paystackData.authorization_url) {
+        clearCart();
+        window.location.href = paystackData.authorization_url;
+      } else {
+        throw new Error("No payment URL received");
+      }
     } catch (err) {
-      toast.error("Failed to place order");
+      toast.error(err instanceof Error ? err.message : "Checkout failed");
     } finally {
       setSubmitting(false);
     }
@@ -77,7 +97,18 @@ export default function CheckoutPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number *</Label>
-                <Input id="phone" name="phone" type="tel" required placeholder="+254 7XX XXX XXX" />
+                <Input id="phone" name="phone" type="tel" required placeholder="+234 8XX XXX XXXX" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email Address *</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  required
+                  placeholder="buyer@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
               </div>
             </CardContent>
           </Card>
@@ -87,27 +118,19 @@ export default function CheckoutPage() {
               <CardTitle>Payment Method</CardTitle>
             </CardHeader>
             <CardContent>
-              <RadioGroup defaultValue="stripe" onValueChange={(v: "stripe" | "mpesa") => setPaymentMethod(v)}>
-                <div className="flex items-center space-x-2 rounded-lg border p-4">
-                  <RadioGroupItem value="stripe" id="stripe" />
-                  <Label htmlFor="stripe" className="flex-1 cursor-pointer">
-                    <p className="font-medium">Credit / Debit Card</p>
-                    <p className="text-sm text-muted-foreground">Pay securely with Stripe</p>
-                  </Label>
+              <div className="flex items-center space-x-2 rounded-lg border bg-primary/5 p-4">
+                <div>
+                  <p className="font-medium">Paystack</p>
+                  <p className="text-sm text-muted-foreground">
+                    Pay securely with card, bank transfer, or USSD via Paystack
+                  </p>
                 </div>
-                <div className="flex items-center space-x-2 rounded-lg border p-4">
-                  <RadioGroupItem value="mpesa" id="mpesa" />
-                  <Label htmlFor="mpesa" className="flex-1 cursor-pointer">
-                    <p className="font-medium">M-Pesa</p>
-                    <p className="text-sm text-muted-foreground">Pay with M-Pesa mobile money</p>
-                  </Label>
-                </div>
-              </RadioGroup>
+              </div>
             </CardContent>
           </Card>
 
           <Button type="submit" disabled={submitting} size="lg" className="w-full">
-            {submitting ? "Processing..." : `Place Order - ${formatPrice(totalPrice())}`}
+            {submitting ? "Redirecting to Paystack..." : `Pay ${formatPrice(totalPrice())}`}
           </Button>
         </form>
 
