@@ -55,7 +55,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 
 2. **Install dependencies**
    ```bash
-   cd frontend
+   cd webapp
    npm install
    ```
 
@@ -71,8 +71,8 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 
 4. **Run development server**
    ```bash
-   cd frontend
-   npm run dev
+cd webapp
+    npm run dev
    ```
 
 5. **Open in browser**
@@ -102,7 +102,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 qurbani-connect/
 ├── README.md              # Project documentation
 ├── .plans/                # Implementation plans (gitignored)
-└── frontend/              # Next.js application
+└── webapp/              # Next.js application
     ├── app/                    # Next.js App Router pages
     │   ├── (auth)/            # Auth pages (sign-in, sign-up)
     │   ├── api/v1/            # Versioned REST API routes
@@ -227,8 +227,8 @@ erDiagram
 ## Testing
 
 ```bash
-# All commands from the frontend/ directory
-cd frontend
+# All commands from the webapp/ directory
+cd webapp
 
 # Run all tests
 npm run test
