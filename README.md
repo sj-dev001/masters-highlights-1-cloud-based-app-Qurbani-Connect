@@ -55,6 +55,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 
 2. **Install dependencies**
    ```bash
+   cd frontend
    npm install
    ```
 
@@ -70,6 +71,7 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 
 4. **Run development server**
    ```bash
+   cd frontend
    npm run dev
    ```
 
@@ -98,35 +100,37 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
 
 ```
 qurbani-connect/
-├── app/                    # Next.js App Router pages
-│   ├── (auth)/            # Auth pages (sign-in, sign-up)
-│   ├── api/v1/            # Versioned REST API routes
-│   ├── marketplace/       # Marketplace browsing
-│   ├── cart/              # Shopping cart
-│   ├── checkout/          # Checkout flow
-│   ├── dashboard/         # Role-based dashboards
-│   ├── chat/              # Messaging system
-│   ├── orders/            # Order management
-│   └── wishlist/          # Saved favorites
-├── components/            # React components
-│   ├── ui/               # shadcn/ui primitives
-│   ├── layout/           # Navbar, footer, providers
-│   ├── landing/          # Homepage sections
-│   ├── marketplace/      # Animal cards, filters, etc.
-│   ├── dashboard/        # Stats cards, charts
-│   ├── forms/            # Form components
-│   └── shared/           # Empty/error/loading states
-├── features/             # Server actions
-├── hooks/                # Custom React hooks
-├── lib/                  # Utilities and constants
-├── middleware/           # Clerk auth middleware
-├── models/               # Mongoose schemas
-├── services/             # DB, upload, payment configs
-├── store/               # Zustand stores
-├── types/               # TypeScript type definitions
-├── validations/         # Zod schemas
-├── tests/               # Test files
-└── .github/workflows/   # CI/CD pipelines
+├── README.md              # Project documentation
+├── .plans/                # Implementation plans (gitignored)
+└── frontend/              # Next.js application
+    ├── app/                    # Next.js App Router pages
+    │   ├── (auth)/            # Auth pages (sign-in, sign-up)
+    │   ├── api/v1/            # Versioned REST API routes
+    │   ├── marketplace/       # Marketplace browsing
+    │   ├── cart/              # Shopping cart
+    │   ├── checkout/          # Checkout flow
+    │   ├── dashboard/         # Role-based dashboards
+    │   ├── chat/              # Messaging system
+    │   ├── orders/            # Order management
+    │   └── wishlist/          # Saved favorites
+    ├── components/            # React components
+    │   ├── ui/               # shadcn/ui primitives
+    │   ├── layout/           # Navbar, footer, providers
+    │   ├── landing/          # Homepage sections
+    │   ├── marketplace/      # Animal cards, filters, etc.
+    │   ├── dashboard/        # Stats cards, charts
+    │   ├── forms/            # Form components
+    │   └── shared/           # Empty/error/loading states
+    ├── features/             # Server actions
+    ├── hooks/                # Custom React hooks
+    ├── lib/                  # Utilities and constants
+    ├── models/               # Mongoose schemas
+    ├── services/             # DB, upload, payment configs
+    ├── store/               # Zustand stores
+    ├── types/               # TypeScript type definitions
+    ├── validations/         # Zod schemas
+    ├── tests/               # Test files
+    └── .github/workflows/   # CI/CD pipelines
 ```
 
 ## API Documentation
@@ -223,6 +227,9 @@ erDiagram
 ## Testing
 
 ```bash
+# All commands from the frontend/ directory
+cd frontend
+
 # Run all tests
 npm run test
 
