@@ -36,7 +36,8 @@ const OrderSchema = new mongoose.Schema(
     shippingAddress: { type: String },
     paymentMethod: {
       type: String,
-      enum: ["stripe", "mpesa"],
+      enum: ["paystack"],
+      default: "paystack",
     },
     paymentStatus: {
       type: String,

@@ -13,11 +13,11 @@ const PaymentSchema = new mongoose.Schema(
       required: true,
     },
     amount: { type: Number, required: true },
-    currency: { type: String, default: "KES" },
+    currency: { type: String, default: "NGN" },
     method: {
       type: String,
-      enum: ["stripe", "mpesa"],
-      required: true,
+      enum: ["paystack"],
+      default: "paystack",
     },
     status: {
       type: String,
@@ -25,9 +25,10 @@ const PaymentSchema = new mongoose.Schema(
       default: "pending",
     },
     transactionId: { type: String },
-    stripePaymentIntentId: { type: String },
-    mpesaReceiptNumber: { type: String },
-    mpesaPhone: { type: String },
+    paystackReference: { type: String },
+    paystackAccessCode: { type: String },
+    payerEmail: { type: String },
+    payerPhone: { type: String },
   },
   { timestamps: true }
 );
