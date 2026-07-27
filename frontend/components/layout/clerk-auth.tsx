@@ -8,7 +8,7 @@ interface ClerkAuthProps {
 
 export default function ClerkAuth({ dashboardLinks }: ClerkAuthProps) {
   const role = null;
-  const roleLinks = [];
+  const roleLinks: Array<{ label: string; href: string }> = [];
 
   return (
     <>
