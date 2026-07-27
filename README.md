@@ -4,6 +4,8 @@
 
 Qurbani Connect is a **cloud-native livestock marketplace platform** that digitizes the livestock purchasing ecosystem. It enables farmers to list livestock online, buyers to browse and purchase animals, and coordinates delivery logistics — all in one platform.
 
+![alt text](<Screenshot 2026-07-27 at 16.39.51.png>) ![alt text](<Screenshot 2026-07-27 at 16.41.40.png>) ![alt text](<Screenshot 2026-07-27 at 16.41.53.png>) ![alt text](<Screenshot 2026-07-27 at 16.42.03.png>)
+
 ## Features
 
 - **Authentication & Authorization** — Clerk-powered auth with role-based access (Buyer, Farmer, Admin, Transporter)
@@ -53,9 +55,9 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
    cd qurbani-connect
    ```
 
-2. **Install dependencies**
+2. **Install frontend dependencies**
    ```bash
-   cd webapp
+   cd frontend
    npm install
    ```
 
@@ -67,18 +69,22 @@ Qurbani Connect is a **cloud-native livestock marketplace platform** that digiti
    - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from Clerk dashboard
    - `MONGODB_URI` from MongoDB Atlas
    - `UPLOADTHING_SECRET` and `UPLOADTHING_APP_ID` from UploadThing
-    - `PAYSTACK_SECRET_KEY` from Paystack
+   - `PAYSTACK_SECRET_KEY` from Paystack
 
-4. **Run development server**
+4. **Run the frontend development server**
    ```bash
-cd webapp
-    npm run dev
+   cd frontend
+   npm run dev
    ```
 
 5. **Open in browser**
    ```
    http://localhost:3000
    ```
+
+6. **Backend folder**
+   - The backend services and related server-side assets live in the [backend](backend) folder.
+   - Add your backend setup files and APIs there as the project evolves.
 
 ### Clerk Setup
 
@@ -98,39 +104,22 @@ cd webapp
 
 ## Project Structure
 
-```
+```text
 qurbani-connect/
 ├── README.md              # Project documentation
-├── .plans/                # Implementation plans (gitignored)
-└── webapp/              # Next.js application
-    ├── app/                    # Next.js App Router pages
-    │   ├── (auth)/            # Auth pages (sign-in, sign-up)
-    │   ├── api/v1/            # Versioned REST API routes
-    │   ├── marketplace/       # Marketplace browsing
-    │   ├── cart/              # Shopping cart
-    │   ├── checkout/          # Checkout flow
-    │   ├── dashboard/         # Role-based dashboards
-    │   ├── chat/              # Messaging system
-    │   ├── orders/            # Order management
-    │   └── wishlist/          # Saved favorites
-    ├── components/            # React components
-    │   ├── ui/               # shadcn/ui primitives
-    │   ├── layout/           # Navbar, footer, providers
-    │   ├── landing/          # Homepage sections
-    │   ├── marketplace/      # Animal cards, filters, etc.
-    │   ├── dashboard/        # Stats cards, charts
-    │   ├── forms/            # Form components
-    │   └── shared/           # Empty/error/loading states
-    ├── features/             # Server actions
-    ├── hooks/                # Custom React hooks
-    ├── lib/                  # Utilities and constants
-    ├── models/               # Mongoose schemas
-    ├── services/             # DB, upload, payment configs
-    ├── store/               # Zustand stores
-    ├── types/               # TypeScript type definitions
-    ├── validations/         # Zod schemas
-    ├── tests/               # Test files
-    └── .github/workflows/   # CI/CD pipelines
+├── frontend/              # Next.js frontend application
+│   ├── app/               # App Router pages and routes
+│   ├── components/        # UI components
+│   ├── features/          # Feature modules and server actions
+│   ├── hooks/             # Custom React hooks
+│   ├── lib/               # Utilities and constants
+│   ├── models/            # Mongoose schemas
+│   ├── services/          # DB, upload, payment configs
+│   ├── store/             # Zustand stores
+│   ├── tests/             # Test files
+│   └── package.json       # Frontend scripts and dependencies
+├── backend/               # Backend services and API infrastructure
+└── .github/workflows/     # CI/CD pipelines
 ```
 
 ## API Documentation
@@ -227,8 +216,8 @@ erDiagram
 ## Testing
 
 ```bash
-# All commands from the webapp/ directory
-cd webapp
+# All commands from the frontend/ directory
+cd frontend
 
 # Run all tests
 npm run test
