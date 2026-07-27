@@ -1,4 +1,4 @@
-# Qurbani Connect 🐐🐄🐪🐑
+# Qurbani Connect 
 
 > Connecting Farmers and Buyers for Eid Livestock.
 
