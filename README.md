@@ -4,7 +4,7 @@
 
 Qurbani Connect is a **cloud-native livestock marketplace platform** that digitizes the livestock purchasing ecosystem. It enables farmers to list livestock online, buyers to browse and purchase animals, and coordinates delivery logistics — all in one platform.
 
-![alt text](<Screenshot 2026-07-27 at 16.39.51.png>) ![alt text](<Screenshot 2026-07-27 at 16.41.40.png>) ![alt text](<Screenshot 2026-07-27 at 16.41.53.png>) ![alt text](<Screenshot 2026-07-27 at 16.42.03.png>)
+![Dashboard preview](assets/screenshots/Screenshot%202026-07-27%20at%2016.39.51.png) ![Marketplace preview](assets/screenshots/Screenshot%202026-07-27%20at%2016.41.40.png) ![Chat preview](assets/screenshots/Screenshot%202026-07-27%20at%2016.41.53.png) ![Checkout preview](assets/screenshots/Screenshot%202026-07-27%20at%2016.42.03.png)
 
 ## Features
 
